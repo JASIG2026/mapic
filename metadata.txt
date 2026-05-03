@@ -1,0 +1,22 @@
+[general]
+name=MapIC
+qgisMinimumVersion=3.28
+description=Sentinel-2 spectral indices, supervised classification and automatic cartographic layout generation.
+version=1.0.0
+author=Jamal Ben Talb
+email=jamalbentalb1107@gmail.com
+
+about=MapIC is a QGIS plugin for Sentinel-2 image processing, spectral indices calculation, Random Forest classification and professional map layout export.
+
+tracker=https://github.com/JASIG2026/mapic/issues
+repository=https://github.com/JASIG2026/mapic
+homepage=https://github.com/JASIG2026/mapic
+
+hasProcessingProvider=no
+tags=Sentinel-2, remote sensing, spectral indices, classification, Random Forest, cartography
+category=Raster
+icon=icon.png
+
+experimental=False
+deprecated=False
+server=False

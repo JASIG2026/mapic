@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MapicDialogBase</class>
+ <widget class="QDialog" name="MapicDialogBase">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1020</width><height>570</height></rect></property>
+  <property name="minimumSize"><size><width>930</width><height>535</height></size></property>
+  <property name="windowTitle"><string>MapIC - Calcul des indices Sentinel-2</string></property>
+  <property name="styleSheet"><string notr="true">
+QDialog{background:#f2f3f5;font-family:"Segoe UI";font-size:9pt;}
+QLabel#label_header{background:#edf3f7;color:#0b2239;border:0;}
+QLabel#label_welcome_image{border-radius:10px;background:#2c3e50;border:1px solid #d8e2ec;}
+QLabel#label_welcome_description{color:#263748;font-size:11pt;line-height:140%;}
+QTabWidget::pane{border:1px solid #b8b8b8;background:#f2f3f5;}
+QTabBar::tab{background:#e9edf2;border:1px solid #b8b8b8;padding:5px 16px;min-width:95px;}
+QTabBar::tab:selected{background:#fff;border-bottom-color:#fff;}
+QGroupBox{font-weight:bold;border:1px solid #c5d3df;border-radius:5px;margin-top:7px;padding:4px;background:#fff;color:#07375f;}
+QGroupBox::title{subcontrol-origin:margin;left:10px;padding:0 4px;background:#f2f3f5;}
+QLineEdit,QComboBox{background:#fff;border:1px solid #b8c7d3;border-radius:4px;padding:2px 6px;min-height:18px;max-height:22px;}
+QPushButton{background:#edf2f7;color:#1f2d3d;border:1px solid #aebfce;border-radius:4px;padding:2px 8px;font-weight:bold;min-height:20px;}
+QPushButton:hover{background:#dceaf6;border:1px solid #2c3e50;}
+QPushButton#btn_get_started,QPushButton#btn_run,QPushButton#btn_classify,QPushButton#btn_preview_layout,QPushButton#btn_export_layout{background:#2c3e50;color:white;border:1px solid #223140;border-radius:5px;font-weight:bold;}
+QPlainTextEdit{background:rgba(235,238,241,230);color:#222;border:1px solid #b8c7d3;border-radius:4px;font-family:"Consolas";font-size:8.5pt;}
+QProgressBar{border:1px solid #b8b8b8;border-radius:4px;text-align:center;background:#f7f7f7;min-height:18px;max-height:20px;color:#1f1f1f;font-weight:bold;}
+QProgressBar::chunk{background:#4caf50;border-radius:3px;}
+  </string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing"><number>4</number></property><property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>6</number></property>
+   <item><widget class="QLabel" name="label_header"><property name="minimumSize"><size><width>0</width><height>112</height></size></property><property name="maximumSize"><size><width>16777215</width><height>122</height></size></property><property name="text"><string/></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="scaledContents"><bool>false</bool></property></widget></item>
+   <item><widget class="QTabWidget" name="tabWidget">
+    <property name="currentIndex"><number>0</number></property>
+    <widget class="QWidget" name="tab_welcome">
+      <attribute name="title">
+       <string>Accueil</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_welcome">
+       <property name="spacing"><number>5</number></property><property name="leftMargin"><number>2</number></property><property name="topMargin"><number>2</number></property><property name="rightMargin"><number>2</number></property><property name="bottomMargin"><number>2</number></property><property name="spacing">
+        <number>10</number>
+       </property>
+       <property name="leftMargin">
+        <number>34</number>
+       </property>
+       <property name="topMargin">
+        <number>22</number>
+       </property>
+       <property name="rightMargin">
+        <number>34</number>
+       </property>
+       <property name="bottomMargin">
+        <number>22</number>
+       </property>
+
+       <item>
+        <spacer name="welcome_spacer_top">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>0</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+
+       <item>
+        <widget class="QFrame" name="frame_welcome_card">
+         <property name="styleSheet">
+          <string notr="true">
+QFrame#frame_welcome_card { background-color:#ffffff; border:none; border-radius:0px; }
+          </string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_welcome_card">
+          <property name="spacing"><number>5</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property><property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>18</number>
+          </property>
+          <property name="topMargin">
+           <number>18</number>
+          </property>
+          <property name="rightMargin">
+           <number>18</number>
+          </property>
+          <property name="bottomMargin">
+           <number>18</number>
+          </property>
+
+          <item>
+           <widget class="QLabel" name="label_welcome_image">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>225</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>235</height>
+             </size>
+            </property>
+            <property name="text">
+             <string/>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">border-radius:8px;background-color:#2c3e50;</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QLabel" name="label_welcome_description">
+            <property name="text">
+             <string>Analyse Sentinel-2, classification supervisée et génération automatique de cartes professionnelles.</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">font-size:13px;color:#2c3e50;font-weight:500;padding-top:2px;</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QLabel" name="label_welcome_badges">
+            <property name="text">
+             <string>Indices spectraux  |  Classification  |  Cartographie</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">font-size:11px;color:#6c7a89;padding-bottom:2px;</string>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout" name="horizontalLayout_get_started">
+            <item>
+             <spacer name="horizontalSpacer_start_left">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_get_started">
+              <property name="minimumSize">
+               <size>
+                <width>220</width>
+                <height>36</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>220</width>
+                <height>36</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>▶  Démarrer l’analyse</string>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">
+QPushButton {
+    background-color:#2c3e50;
+    color:white;
+    border-radius:7px;
+    font-weight:bold;
+    padding:6px;
+}
+QPushButton:hover {
+    background-color:#34495e;
+}
+               </string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer_start_right">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="welcome_spacer_bottom">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>0</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+
+      </layout>
+     </widget>
+
+     <widget class="QWidget" name="tab_param"><attribute name="title"><string>Paramètres</string></attribute><layout class="QHBoxLayout" name="horizontalLayout_param_and_log">
+       <property name="spacing">
+        <number>16</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+     <item><widget class="QScrollArea" name="scrollArea_param"><property name="widgetResizable"><bool>true</bool></property><property name="minimumSize"><size><width>500</width><height>0</height></size></property><property name="frameShape"><enum>QFrame::NoFrame</enum></property><widget class="QWidget" name="scrollAreaWidgetContents_param"><property name="geometry"><rect><x>0</x><y>0</y><width>500</width><height>10</height></rect></property><layout class="QVBoxLayout" name="verticalLayout_param">
+      <property name="spacing"><number>5</number></property><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property>
+      <item><widget class="QGroupBox" name="group_input"><property name="title"><string>Données d'entrée</string></property><layout class="QVBoxLayout" name="verticalLayout_input"><property name="spacing"><number>5</number></property>
+       <item><layout class="QHBoxLayout" name="horizontalLayout_input"><property name="spacing"><number>6</number></property><item><widget class="QLineEdit" name="line_input"><property name="placeholderText"><string>Dossier contenant les bandes Sentinel</string></property></widget></item><item><widget class="QPushButton" name="btn_input"><property name="text"><string>...</string></property><property name="minimumSize"><size><width>38</width><height>30</height></size></property><property name="maximumSize"><size><width>45</width><height>34</height></size></property></widget></item></layout></item>
+       <item><layout class="QHBoxLayout" name="horizontalLayout_output"><property name="spacing"><number>6</number></property><item><widget class="QLineEdit" name="line_output"><property name="placeholderText"><string>Dossier de sortie</string></property></widget></item><item><widget class="QPushButton" name="btn_output"><property name="text"><string>...</string></property><property name="minimumSize"><size><width>38</width><height>30</height></size></property><property name="maximumSize"><size><width>45</width><height>34</height></size></property></widget></item></layout></item>
+      </layout></widget></item>
+      <item><widget class="QGroupBox" name="group_indices"><property name="title"><string>Calcul des indices</string></property><layout class="QVBoxLayout" name="verticalLayout_indices"><property name="spacing"><number>5</number></property><item><layout class="QHBoxLayout" name="horizontalLayout_checks"><item><widget class="QCheckBox" name="chk_savi"><property name="text"><string>SAVI</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="chk_bsi"><property name="text"><string>BSI</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="chk_ndbi"><property name="text"><string>NDBI</string></property><property name="checked"><bool>true</bool></property></widget></item></layout></item><item><widget class="QPushButton" name="btn_run"><property name="text"><string>Calculer les indices</string></property><property name="minimumSize"><size><width>0</width><height>10</height></size></property></widget></item></layout></widget></item>
+      <item><widget class="QGroupBox" name="group_class"><property name="title"><string>Classification supervisée</string></property><layout class="QVBoxLayout" name="verticalLayout_class"><property name="spacing"><number>5</number></property><item><layout class="QHBoxLayout" name="horizontalLayout_samples"><property name="spacing"><number>6</number></property><item><widget class="QLineEdit" name="line_samples"><property name="placeholderText"><string>Couche d'échantillons (.shp)</string></property></widget></item><item><widget class="QPushButton" name="btn_samples"><property name="text"><string>...</string></property><property name="minimumSize"><size><width>38</width><height>30</height></size></property><property name="maximumSize"><size><width>45</width><height>34</height></size></property></widget></item></layout></item><item><widget class="QLineEdit" name="line_class"><property name="text"><string>class_id</string></property><property name="placeholderText"><string>Champ de classe</string></property></widget></item><item><widget class="QPushButton" name="btn_classify"><property name="text"><string>Lancer la classification</string></property><property name="minimumSize"><size><width>0</width><height>10</height></size></property></widget></item></layout></widget></item>
+      <item><spacer name="verticalSpacer_param"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>0</height></size></property></spacer></item>
+     </layout></widget></widget></item>
+     <item><widget class="QGroupBox" name="group_journal_side"><property name="maximumSize"><size><width>16777215</width><height>390</height></size></property><property name="title"><string>Journal</string></property><property name="minimumSize"><size><width>320</width><height>0</height></size></property><layout class="QVBoxLayout" name="verticalLayout_journal_side"><item><widget class="QPlainTextEdit" name="log"><property name="maximumSize"><size><width>16777215</width><height>345</height></size></property><property name="readOnly"><bool>true</bool></property><property name="placeholderText"><string>Les messages du traitement s'affichent ici.</string></property></widget></item></layout></widget></item>
+    </layout></widget>
+    <widget class="QWidget" name="tab_layout"><attribute name="title"><string>Mise en page</string></attribute><layout class="QVBoxLayout" name="verticalLayout_layout"><property name="spacing"><number>6</number></property><property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>4</number></property>
+     <item><widget class="QGroupBox" name="group_layout"><property name="title"><string>Export cartographique des résultats MapIC</string></property><layout class="QVBoxLayout" name="verticalLayout_layout_options"><property name="spacing"><number>7</number></property>
+<item><layout class="QHBoxLayout" name="horizontalLayout_layer_choice"><item><widget class="QComboBox" name="combo_layout_layer"/></item><item><widget class="QPushButton" name="btn_refresh_layers"><property name="text"><string>Actualiser</string></property></widget></item></layout></item><item><widget class="QLineEdit" name="line_title"><property name="placeholderText"><string>Titre de la carte</string></property><property name="text"><string>Carte MapIC - Résultat Sentinel-2</string></property></widget></item><item><widget class="QLineEdit" name="line_author"><property name="placeholderText"><string>Auteur</string></property><property name="text"><string>Réalisé par : Jamal Ben Talb</string></property></widget></item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_layout_buttons">
+         <item>
+          <widget class="QPushButton" name="btn_preview_layout">
+           <property name="text"><string>👁 Aperçu de la carte</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_export_layout">
+           <property name="text"><string>Exporter la mise en page PDF</string></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+</layout></widget></item>
+     <item><widget class="QLabel" name="label_layout_info"><property name="text"><string>Sélectionne un résultat MapIC : SAVI, BSI, NDBI ou Classification_RF. La mise en page exportera uniquement cette couche.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item><item><spacer name="verticalSpacer_layout"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer></item>
+    </layout></widget>
+   </widget></item>
+   <item><widget class="QProgressBar" name="progressBar"><property name="value"><number>0</number></property></widget></item>
+   <item><layout class="QHBoxLayout" name="horizontalLayout_footer"><item><spacer name="horizontalSpacer_footer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="btn_clear"><property name="text"><string>Vider le journal</string></property><property name="minimumSize"><size><width>95</width><height>0</height></size></property></widget></item><item><widget class="QPushButton" name="btn_close"><property name="text"><string>Fermer</string></property><property name="minimumSize"><size><width>110</width><height>0</height></size></property></widget></item></layout></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
